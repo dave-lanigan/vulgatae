@@ -1,16 +1,16 @@
 <template>
   <div :data-theme="theme">
+    <Analytics />
     <DrawerNavigation>
       <NavBar />
       <NuxtPage />
       <Footer />
     </DrawerNavigation>
-    <Analytics />
   </div>
 </template>
 
 
-<script setup>
+<script setup lang="ts">
 import { Analytics } from '@vercel/analytics/nuxt'
 
 const { theme } = useThemePreference()
