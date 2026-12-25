@@ -9,9 +9,6 @@ export default defineNuxtConfig({
       link: [
         { rel: 'manifest', href: '/manifest.webmanifest' },
         { rel: 'apple-touch-icon', href: '/icons/icons/web/apple-touch-icon.png' }
-      ],
-      script: [
-        { src: '/_vercel/insights/script.js', defer: true }
       ]
     }
   },
