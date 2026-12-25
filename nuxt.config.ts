@@ -17,6 +17,7 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxt/content',
     '@vite-pwa/nuxt',
+    '@vercel/analytics',
   ],
   vite: {
     plugins: [
