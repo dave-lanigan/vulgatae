@@ -6,6 +6,7 @@
       <Footer />
     </DrawerNavigation>
     <Analytics />
+    <LibrarySync v-if="accountsEnabled" />
   </div>
 </template>
 
@@ -14,4 +15,5 @@
 import { Analytics } from '@vercel/analytics/nuxt'
 
 const { theme } = useThemePreference()
+const { public: { accountsEnabled } } = useRuntimeConfig()
 </script>

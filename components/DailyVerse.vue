@@ -132,13 +132,19 @@ const { data: verse, pending } = await useFetch('/api/daily-verse')
 
 // Bookmarks
 const { toggleBookmark, isBookmarked, load: loadBookmarks } = useBookmarks()
-const bookmarked = ref(false)
 
 // Notes
 const { saveNote, removeNote, getNote, hasNote, load: loadNotes } = useNotes()
 const noteDialog = ref(null)
 const noteText = ref('')
-const hasNoteForVerse = ref(false)
+
+// Computed from the shared library so they follow sign-in / sign-out
+const bookmarked = computed(() =>
+  !!verse.value && isBookmarked(verse.value.book, verse.value.chapter, verse.value.verse)
+)
+const hasNoteForVerse = computed(() =>
+  !!verse.value && hasNote(verse.value.book, verse.value.chapter, verse.value.verse)
+)
 
 // Copy feedback
 const copied = ref(null)
@@ -164,26 +170,15 @@ const todayFormatted = computed(() => {
 })
 
 // Bookmark methods
-function updateBookmarked() {
-  if (!verse.value) return
-  bookmarked.value = isBookmarked(verse.value.book, verse.value.chapter, verse.value.verse)
-}
-
 async function handleBookmarkToggle() {
   if (!verse.value) return
   await toggleBookmark(verse.value.book, verse.value.chapter, verse.value.verse, {
     latin: verse.value.latin?.substring(0, 80),
     english: verse.value.english?.substring(0, 80)
   })
-  updateBookmarked()
 }
 
 // Note methods
-function updateNoteState() {
-  if (!verse.value) return
-  hasNoteForVerse.value = hasNote(verse.value.book, verse.value.chapter, verse.value.verse)
-}
-
 function openNoteModal() {
   if (!verse.value) return
   const existing = getNote(verse.value.book, verse.value.chapter, verse.value.verse)
@@ -201,7 +196,6 @@ async function handleSaveNote() {
     latin: verse.value.latin?.substring(0, 80),
     english: verse.value.english?.substring(0, 80)
   })
-  updateNoteState()
   closeNoteModal()
 }
 
@@ -209,7 +203,6 @@ async function handleDeleteNote() {
   if (!verse.value) return
   await removeNote(verse.value.book, verse.value.chapter, verse.value.verse)
   noteText.value = ''
-  updateNoteState()
   closeNoteModal()
 }
 
@@ -245,8 +238,6 @@ async function copyVerseLink() {
 // Init
 onMounted(async () => {
   await Promise.all([loadBookmarks(), loadNotes()])
-  updateBookmarked()
-  updateNoteState()
 })
 </script>
 

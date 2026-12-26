@@ -2,20 +2,26 @@
   "name": "nuxt-app",
   "private": true,
   "type": "module",
+  "imports": {
+    "#shared/*": "./shared/*"
+  },
   "scripts": {
     "build": "nuxt build",
     "postbuild": "for d in .vercel/output/functions/*.func; do mkdir -p \"$d/db\" && cp server/public/* \"$d/db/\"; done",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "test": "bun test tests",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@clerk/nuxt": "^2.6.23",
     "@nuxt/content": "^3.6.3",
     "@nuxt/icon": "^1.15.0",
     "@nuxtjs/color-mode": "^3.5.2",
     "@nuxtjs/pwa": "^3.3.5",
     "@tailwindcss/vite": "^4.1.11",
+    "@tursodatabase/serverless": "^1.4.1",
     "@vercel/analytics": "^1.4.2",
     "algoliasearch": "^5.35.0",
     "better-sqlite3": "^12.2.0",

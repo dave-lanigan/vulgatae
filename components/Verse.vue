@@ -90,20 +90,17 @@ const { setLastReadVerse } = useLastReadVerse()
 
 // Bookmarks
 const { toggleBookmark, isBookmarked, load: loadBookmarks } = useBookmarks()
-const bookmarked = ref(false)
 
 // Notes
 const { saveNote, removeNote, getNote, hasNote, load: loadNotes } = useNotes()
 const noteDialog = ref(null)
 const noteText = ref('')
-const hasNoteForVerse = ref(false)
-const currentNote = ref(null)
 
 const bookNumber = computed(() => props.verse.book || parseInt(route.params.book))
 
-function updateBookmarked() {
-  bookmarked.value = isBookmarked(bookNumber.value, props.verse.chapter, props.verse.verse)
-}
+// Computed from the shared library so they follow sign-in / sign-out
+const bookmarked = computed(() => isBookmarked(bookNumber.value, props.verse.chapter, props.verse.verse))
+const hasNoteForVerse = computed(() => hasNote(bookNumber.value, props.verse.chapter, props.verse.verse))
 
 async function trackVerseRead() {
   await setLastReadVerse(bookNumber.value, props.verse.chapter, props.verse.verse, {
@@ -117,13 +114,10 @@ async function handleBookmarkToggle() {
     latin: props.verse.latin?.substring(0, 80),
     english: props.verse.english?.substring(0, 80)
   })
-  updateBookmarked()
 }
 
 onMounted(async () => {
   await Promise.all([loadBookmarks(), loadNotes()])
-  updateBookmarked()
-  updateNoteState()
 })
 
 // Function to copy verse text to clipboard
@@ -150,11 +144,6 @@ const copyVerseLink = async () => {
 };
 
 // Notes
-function updateNoteState() {
-  hasNoteForVerse.value = hasNote(bookNumber.value, props.verse.chapter, props.verse.verse)
-  currentNote.value = getNote(bookNumber.value, props.verse.chapter, props.verse.verse)
-}
-
 function openNoteModal() {
   const existing = getNote(bookNumber.value, props.verse.chapter, props.verse.verse)
   noteText.value = existing?.text || ''
@@ -170,14 +159,12 @@ async function handleSaveNote() {
     latin: props.verse.latin?.substring(0, 80),
     english: props.verse.english?.substring(0, 80)
   })
-  updateNoteState()
   closeNoteModal()
 }
 
 async function handleDeleteNote() {
   await removeNote(bookNumber.value, props.verse.chapter, props.verse.verse)
   noteText.value = ''
-  updateNoteState()
   closeNoteModal()
 }
 

@@ -13,6 +13,11 @@
       </div>
     </div>
 
+    <!-- Where the library is saved -->
+    <div v-if="accountsEnabled" class="mx-auto max-w-screen-lg px-4 mt-6">
+      <LibraryAccountStatus />
+    </div>
+
     <!-- Tabs -->
     <div class="mx-auto max-w-screen-lg px-4 mt-6">
       <div class="tabs tabs-lift w-full">
@@ -141,6 +146,8 @@
 
 <script setup>
 useHead({ title: 'Your Library – Vulgatae' })
+
+const { public: { accountsEnabled } } = useRuntimeConfig()
 
 // Composables
 const { bookmarks, removeBookmark } = useBookmarks()
