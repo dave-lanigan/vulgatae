@@ -21,6 +21,8 @@ Bookmarks, notes, reading progress, the continue-reading position, and search hi
 
 The switching logic lives in `utils/libraryStore.js`; `composables/useAppStorage.js` exposes it to components.
 
+The navbar shows the signed-in user's Clerk profile photo and links to **Your Profile** (`/user`). That page has the user's library and, under `/user?tab=settings`, their settings: managing the account (photo, name, email, password), signing out, where the library is saved, clearing search history, resetting the reading position, and downloading a copy of the library.
+
 Accounts are only switched on when both Clerk keys are set. Without them the app runs in device-only mode.
 
 ### Environment

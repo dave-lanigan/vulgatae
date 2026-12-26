@@ -103,8 +103,12 @@
             Home
           </NuxtLink>
           <NuxtLink to="/user" class="btn btn-sm btn-ghost w-full" @click="closeDrawer">
-            <Icon name="lucide:user" size="16" />
+            <Icon name="lucide:library" size="16" />
             Your Library
+          </NuxtLink>
+          <NuxtLink to="/user?tab=settings" class="btn btn-sm btn-ghost w-full" @click="closeDrawer">
+            <Icon name="lucide:settings" size="16" />
+            Settings
           </NuxtLink>
         </div>
       </div>
