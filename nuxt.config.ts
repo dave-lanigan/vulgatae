@@ -1,5 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from "@tailwindcss/vite";
+
+// Clerk is only loaded when its keys are configured. Without them every request would fail, so the
+// app falls back to device-only storage (the pre-accounts behavior) instead.
+const accountsEnabled = Boolean(
+  process.env.NUXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.NUXT_CLERK_SECRET_KEY
+);
+
 export default defineNuxtConfig({
     app: {
     head: {
@@ -17,7 +24,17 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxt/content',
     '@vite-pwa/nuxt',
+    ...(accountsEnabled ? ['@clerk/nuxt'] : []),
   ],
+  ...(accountsEnabled && {
+    clerk: {
+      appearance: {
+        variables: {
+          colorPrimary: '#162455',
+        },
+      },
+    },
+  }),
   vite: {
     plugins: [
       tailwindcss()
@@ -66,7 +83,10 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   runtimeConfig: {
     geminiApiKey: process.env.NUXT_GEMINI_API_KEY || process.env.GEMINI_API_KEY || '',
+    tursoDatabaseUrl: process.env.NUXT_TURSO_DATABASE_URL || process.env.TURSO_DATABASE_URL || '',
+    tursoAuthToken: process.env.NUXT_TURSO_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || '',
     public: {
+      accountsEnabled,
       algoliaApplicationId: process.env.NUXT_PUBLIC_ALGOLIA_APPLICATION_ID || '',
       algoliaSearchApiKey: process.env.NUXT_PUBLIC_ALGOLIA_SEARCH_API_KEY || '',
       algoliaIndexName: process.env.NUXT_PUBLIC_ALGOLIA_INDEX || 'verses',

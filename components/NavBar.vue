@@ -9,8 +9,9 @@
             <NuxtLink to="/" class="btn btn-ghost text-xl font-primary">vulgatae.com</NuxtLink>
         </div>
         <div class="flex-none">
-            <NuxtLink to="/user" class="btn btn-ghost btn-square">
-                <Icon name="lucide:user" size="22" />
+            <NuxtLink to="/user" class="btn btn-ghost btn-circle" title="Your profile" aria-label="Your profile">
+                <AccountAvatar v-if="accountsEnabled" />
+                <ProfileAvatar v-else />
             </NuxtLink>
         </div>
 
@@ -18,6 +19,7 @@
 </template>
 
 <script setup>
+const { public: { accountsEnabled } } = useRuntimeConfig()
 </script>
 
 <style scoped>
